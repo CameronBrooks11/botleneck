@@ -4,6 +4,12 @@ Beep bop boop, I talk to you you talk to me. This browser extension bridges
 the customer-service chatbots in your open tabs, so the fast-food bot can ask
 the industrial-supply bot whatever it wants.
 
+> **Status: archived experiment.** It works against the two fake bots in
+> `e2e/fixtures/`, which is where the (abridged) exchange below comes from. On real sites
+> it could type and send, but reading the replies back cleanly was unreliable,
+> so it never held a real conversation end to end. Kept for reference; not
+> maintained.
+
 ```
 Burrito Barn: Can I interest you in extra hot sauce?
 Bolt Depot:   What are your operating temperature and pressure requirements?
@@ -67,11 +73,14 @@ which absorbs streamed replies.
 
 ## Limits
 
+These are why it was shelved:
+
+- Real widgets vary too much for one reply reader. On the two sites tried
+  (one with its chat in a frame from another domain), messages arrived but
+  replies came back mixed with widget text or not at all.
 - If the widget puts the sender's name inside the message itself, it comes
   along ("Bolt Depot: …").
 - A bot that pauses for more than 2 seconds mid-reply is cut off there.
-- Tried on two real sites so far, one of them with its chat in a frame from
-  another domain. Other widgets may need fixes.
 - Synthetic key presses are ignored by some widgets. Sending falls back to
   submitting the form, then to a nearby "Send" button.
 
