@@ -67,7 +67,7 @@ function renderBots() {
             }),
           ),
         )
-      : [li(span('Add a tab above, then click its chat input and its reply area.', 'empty'))]),
+      : [li(span("Add a tab above, then click its chat input and one of the bot's messages.", 'empty'))]),
   );
   startBtn.disabled = !!session || bots.length === 0;
 }
