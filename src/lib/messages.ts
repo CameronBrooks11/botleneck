@@ -9,6 +9,6 @@ export type ToRelay =
 /** Relay script -> control page. */
 export type FromRelay =
   | { type: 'pickStarted'; token: string }
-  | { type: 'picked'; host: string; title: string };
+  | { type: 'picked'; host: string };
 
 export type AskResponse = { reply: string } | { error: string };

@@ -41,7 +41,7 @@ export default defineUnlistedScript(() => {
       input = i;
       transcript = chatScope(i, t);
       signature = signatureOf(t);
-      await tell({ type: 'picked', host: location.hostname.replace(/^www\./, ''), title: document.title });
+      await tell({ type: 'picked', host: location.hostname.replace(/^www\./, '') });
     } catch {
       // cancelled, or another frame was picked
     }

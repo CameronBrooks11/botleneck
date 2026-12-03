@@ -3,7 +3,7 @@
 
 export type Editable = HTMLInputElement | HTMLTextAreaElement | HTMLElement;
 
-export function textOf(el: Element): string {
+function textOf(el: Element): string {
   return ((el as HTMLElement).innerText ?? el.textContent ?? '').trim();
 }
 
@@ -55,7 +55,7 @@ export function signatureOf(el: Element): Signature {
 }
 
 /** Same tag, and at least half the classes in common (a "welcome" extra is fine). */
-export function matchesSignature(el: Element, sig: Signature): boolean {
+function matchesSignature(el: Element, sig: Signature): boolean {
   if (el.tagName !== sig.tag) return false;
   const mine = stable(el);
   if (!sig.classes.length) return mine.length === 0;
@@ -194,7 +194,7 @@ export async function submit(el: Editable, settle = 300): Promise<boolean> {
   return sent();
 }
 
-export interface WaitOptions {
+interface WaitOptions {
   /** Quiet period after the last change before the reply counts as finished. */
   settleMs?: number;
   timeoutMs?: number;
@@ -233,7 +233,7 @@ export function waitForReply(
 }
 
 /** Reads the bot's new messages since the moment it was created. */
-export function replyReader(scope: Element, sig: Signature, sent: string): () => string {
+function replyReader(scope: Element, sig: Signature, sent: string): () => string {
   const before = botMessages(scope, sig);
   return () =>
     newMessages(before, botMessages(scope, sig))
